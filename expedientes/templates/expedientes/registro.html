@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Expediente</title>
+    <link rel="stylesheet" href="{% static 'expedientes/css/ficsa.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'expedientes/img/logo-ficsa.png' %}" alt="FICSA UNPRG">
+    <h1>Facultad de Ingeniería Civil de Sistemas y Arquitectura</h1>
+</div>
+
+<div class="container">
+
+    <div class="user-info">
+        {{ request.user.email }} |
+        <a href="{% url 'account_logout' %}">Cerrar sesión</a>
+    </div>
+
+    <h2>Registro de Expediente</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="tipo">Tipo de trámite</label>
+        <select name="tipo" id="tipo" required>
+            <option value="">-- Seleccione --</option>
+            <option value="BACHILLER">Grado de Bachiller</option>
+            <option value="TITULO">Título Profesional</option>
+        </select>
+
+        <br><br>
+
+        <label for="nombres">Nombres y apellidos completos</label>
+        <input
+            type="text"
+            id="nombres"
+            name="nombres_completos"
+            placeholder="Ej. Juan Pérez Sánchez"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">Crear expediente</button>
+    </form>
+
+</div>
+
+</body>
+</html>

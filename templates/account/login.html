@@ -1,0 +1,56 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio de sesión</title>
+    <link rel="stylesheet" href="{% static 'expedientes/css/ficsa.css' %}">
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'expedientes/img/logo-ficsa.png' %}" alt="FICSA UNPRG">
+    <h1>Facultad de Ingeniería Civil de Sistemas y Arquitectura</h1>
+</div>
+
+<div class="auth-box">
+
+    <h2>Inicio de sesión</h2>
+
+    <form method="post" action="{% url 'account_login' %}">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <label for="id_login">Correo institucional</label>
+        {{ form.login }}
+
+        <br><br>
+
+        <label for="id_password">Contraseña</label>
+        {{ form.password }}
+
+        <br>
+
+        {% if form.remember %}
+            <label>
+                {{ form.remember }} Recordarme
+            </label>
+        {% endif %}
+
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <div class="auth-links">
+        <p>
+            <a href="{% url 'account_reset_password' %}">
+                ¿Olvidaste tu contraseña?
+            </a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

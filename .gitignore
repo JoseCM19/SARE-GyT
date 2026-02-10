@@ -1,0 +1,23 @@
+# Entorno virtual
+env/
+venv/
+.venv/
+
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+
+# Variables de entorno
+.env
+
+# Archivos de sistema
+.vscode/
+.idea/
+.DS_Store
+
+# Migraciones (opcional)
+*/migrations/*.py
+!*/migrations/__init__.py
